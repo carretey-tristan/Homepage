@@ -15,7 +15,7 @@ Tableau de bord personnel auto-hébergé pour serveur Homelab / VPS (React 18, V
 - Aucun secret n'est exposé au navigateur (aucune variable `VITE_*` secrète, identifiants lus uniquement côté serveur dans `.env` et `admin-auth.json`).
 - Les données sensibles (patrimoine, sessions Jellyfin en cours, files d'attente et historique Arr) sont filtrées côté serveur dans `server.mjs` lorsque la requête n'est pas authentifiée.
 - En-têtes HTTP de sécurité (`Content-Security-Policy`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Cross-Origin-Opener-Policy`, `Permissions-Policy`), validation d'origine + en-tête `X-Dashboard-Action` sur les mutations admin, limitation des tentatives de connexion et protection stricte contre la traversée de chemin.
-- Conteneur Docker exécuté avec `no-new-privileges:true`, `cap_drop: ALL`, `cap_add: NET_BIND_SERVICE` et montages applicatifs en lecture seule.
+- Conteneur Docker exécuté avec `no-new-privileges:true`, `cap_drop: ALL`, `cap_add: [NET_BIND_SERVICE, DAC_OVERRIDE]` et montages applicatifs en lecture seule.
 
 ## Configuration
 
