@@ -281,6 +281,7 @@ export default function App() {
 
   const addShortcut = useCallback(sc => setShortcuts(prev => [...prev, sc]), []);
   const removeShortcut = useCallback(id => setShortcuts(prev => prev.filter(s => s.id !== id)), []);
+  const resetShortcuts = useCallback(() => setShortcuts(DEFAULT_SHORTCUTS), []);
 
   // Onglet actif du panneau droit
   const [activeRightWidget, setActiveRightWidget] = useState(() => {
@@ -711,6 +712,7 @@ export default function App() {
             shortcuts={shortcuts}
             onAddShortcut={addShortcut}
             onRemoveShortcut={removeShortcut}
+            onResetShortcuts={resetShortcuts}
             onRefresh={handleManualRefresh}
             isRefreshing={isRefreshing}
           />

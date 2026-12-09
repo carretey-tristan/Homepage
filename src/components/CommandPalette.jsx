@@ -13,7 +13,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { isVerifiedOnline, ServiceIcon, serviceHref } from '../data/presets.jsx';
+import { isVerifiedOnline, resolveShortcutBrand, ServiceIcon, serviceHref, SHORTCUT_ICONS } from '../data/presets.jsx';
 
 export default function CommandPalette({
   open,
@@ -71,13 +71,15 @@ export default function CommandPalette({
     for (const sc of shortcuts) {
       const hay = `${sc.name} ${sc.category || ''} ${sc.url}`.toLowerCase();
       if (!q || hay.includes(q)) {
+        const brand = resolveShortcutBrand(sc);
+        const presetIcon = brand ? SHORTCUT_ICONS[brand] : null;
         list.push({
           id: `sc-${sc.id}`,
           group: 'Raccourcis Web',
           title: sc.name,
           subtitle: sc.category || sc.url.replace(/^https?:\/\//, ''),
-          icon: <Bookmark className="h-3.5 w-3.5" />,
-          iconClass: 'bg-sky-500/15 border-sky-400/25 text-sky-300',
+          icon: presetIcon ? presetIcon.svg : <Bookmark className="h-3.5 w-3.5" />,
+          iconClass: presetIcon ? presetIcon.bg : 'bg-sky-500/15 border-sky-400/25 text-sky-300',
           external: true,
           run: () => window.open(sc.url, '_blank', 'noopener,noreferrer'),
         });

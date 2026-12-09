@@ -127,6 +127,8 @@ export const WALLPAPER_PRESETS = [
 ];
 
 export const DEFAULT_SHORTCUTS = [
+  { id: 'portfolio', name: 'Portfolio', category: 'Site personnel', url: 'https://carretey-tristan.dev/', brand: 'portfolio' },
+  { id: 'github', name: 'GitHub', category: 'Dépôts & code', url: 'https://github.com/carretey-tristan', brand: 'github' },
   { id: 'youtube', name: 'YouTube', category: 'Vidéos', url: 'https://www.youtube.com', brand: 'youtube' },
   { id: 'netflix', name: 'Netflix', category: 'Films & Séries', url: 'https://www.netflix.com', brand: 'netflix' },
   { id: 'crunchyroll', name: 'Crunchy', category: 'Animés', url: 'https://www.crunchyroll.com', brand: 'crunchyroll' },
@@ -138,8 +140,32 @@ export const DEFAULT_SHORTCUTS = [
 ];
 
 export const SHORTCUT_ICONS = {
+  portfolio: {
+    bg: 'bg-amber-500/15 border-amber-400/30 text-stone-100',
+    svg: (
+      <svg viewBox="0 0 64 64" className="w-4 h-4">
+        <path
+          d="M8 20h18M17 20v24M46.8 24.2A11 11 0 1 0 46.8 39.8"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <circle cx="53.5" cy="41.5" r="3.6" fill="#f5a524" />
+      </svg>
+    ),
+  },
+  github: {
+    bg: 'bg-zinc-200/12 border-zinc-300/25 text-white',
+    svg: (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+      </svg>
+    ),
+  },
   youtube: {
-    bg: 'bg-red-500/15 border-red-500/25 text-red-400',
+    bg: 'bg-red-500/15 border-red-500/25 text-red-500',
     svg: (
       <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
@@ -147,20 +173,21 @@ export const SHORTCUT_ICONS = {
     ),
   },
   netflix: {
-    bg: 'bg-red-600/15 border-red-600/25 text-red-500',
+    bg: 'bg-red-600/15 border-red-600/30 text-red-500',
     svg: (
       <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
-        <path d="M5.398 0v24c1.173-.424 2.378-.814 3.602-1.168V0H5.398zm9.6 0v17.472l3.602 1.047V0H15zm-4.8 0l4.8 17.84V6.16L10.2 0z" />
+        <path d="M5.5 1.5h3.8v21l-3.8.6z" fillOpacity="0.68" />
+        <path d="M14.7 1.5h3.8v21.6l-3.8-.6z" fillOpacity="0.68" />
+        <path d="M5.5 1.5h3.8l9.2 21.6h-3.8z" />
       </svg>
     ),
   },
   crunchyroll: {
-    bg: 'bg-orange-500/15 border-orange-500/25 text-orange-400',
+    bg: 'bg-orange-500/15 border-orange-500/30 text-orange-400',
     svg: (
       <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
-        <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" fill="none" />
-        <path d="M14.5 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0z" />
-        <circle cx="14" cy="9" r="1.5" />
+        <path d="M20.76 8.78A9.8 9.8 0 1 0 17.46 19.78A8.2 8.2 0 1 1 20.76 8.78Z" />
+        <path d="M16.28 7.63A5.6 5.6 0 1 0 19.28 11.15A2.4 2.4 0 0 1 16.28 7.63Z" />
       </svg>
     ),
   },
@@ -173,10 +200,10 @@ export const SHORTCUT_ICONS = {
     ),
   },
   'apple-music': {
-    bg: 'bg-rose-500/15 border-rose-500/25 text-rose-400',
+    bg: 'bg-rose-500/15 border-rose-500/30 text-rose-400',
     svg: (
       <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
-        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+        <path d="M19.5 3.1L9.6 5.3c-.64.14-1.1.71-1.1 1.37v9.18a3.25 3.25 0 1 0 1.95 2.98V9.65l7.55-1.66v5.36a3.25 3.25 0 1 0 1.95 2.98V4.45c0-.85-.78-1.53-1.45-1.35z" />
       </svg>
     ),
   },
@@ -198,14 +225,61 @@ export const SHORTCUT_ICONS = {
     ),
   },
   proton: {
-    bg: 'bg-indigo-500/15 border-indigo-500/25 text-indigo-400',
+    bg: 'bg-violet-500/15 border-violet-400/30 text-violet-300',
     svg: (
       <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
-        <path d="M20.25 4.5H3.75C2.508 4.5 1.5 5.508 1.5 6.75v10.5c0 1.242 1.008 2.25 2.25 2.25h16.5c1.242 0 2.25-1.008 2.25-2.25V6.75c0-1.242-1.008-2.25-2.25-2.25zm-.6 2.25L12 12.375 4.35 6.75h15.3zM3.75 17.25V8.13l7.74 5.798c.308.232.712.232 1.02 0l7.74-5.798v9.12H3.75z" />
+        <path d="M2 5.6A2.1 2.1 0 0 1 5.4 4l6.6 5.4L18.6 4A2.1 2.1 0 0 1 22 5.6v12.3a2.1 2.1 0 0 1-2.1 2.1H4.1A2.1 2.1 0 0 1 2 17.9V5.6z" fillOpacity="0.32" />
+        <path d="M2 5.6A2.1 2.1 0 0 1 5.4 4l6.6 5.4 2.5-2.05-3.2 4.35a1.6 1.6 0 0 1-2.25.25L2 6.3V5.6z" />
+        <path d="M18.6 4A2.1 2.1 0 0 1 22 5.6v12.3a2.1 2.1 0 0 1-2.1 2.1h-2.7V8.75L18.6 4z" fillOpacity="0.82" />
+      </svg>
+    ),
+  },
+  discord: {
+    bg: 'bg-indigo-500/15 border-indigo-400/25 text-indigo-300',
+    svg: (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+        <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z" />
+      </svg>
+    ),
+  },
+  spotify: {
+    bg: 'bg-emerald-500/15 border-emerald-400/25 text-emerald-400',
+    svg: (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+        <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.72 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z" />
+      </svg>
+    ),
+  },
+  linkedin: {
+    bg: 'bg-sky-500/15 border-sky-400/25 text-sky-400',
+    svg: (
+      <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
       </svg>
     ),
   },
 };
+
+export function resolveShortcutBrand(shortcut) {
+  if (shortcut?.brand && SHORTCUT_ICONS[shortcut.brand]) return shortcut.brand;
+  try {
+    const host = new URL(shortcut?.url || '').hostname.toLowerCase().replace(/^www\./, '');
+    if (host === 'carretey-tristan.dev') return 'portfolio';
+    if (host === 'github.com' || host.endsWith('.github.com')) return 'github';
+    if (host === 'youtube.com' || host === 'youtu.be' || host.endsWith('.youtube.com')) return 'youtube';
+    if (host === 'netflix.com' || host.endsWith('.netflix.com')) return 'netflix';
+    if (host === 'crunchyroll.com' || host.endsWith('.crunchyroll.com')) return 'crunchyroll';
+    if (host === 'twitch.tv' || host.endsWith('.twitch.tv')) return 'twitch';
+    if (host === 'music.apple.com') return 'apple-music';
+    if (host === 'biome.unilim.fr') return 'biome';
+    if (host === 'mail.google.com') return 'gmail';
+    if (host === 'proton.me' || host.endsWith('.proton.me')) return 'proton';
+    if (host === 'discord.com' || host === 'discord.gg') return 'discord';
+    if (host === 'spotify.com' || host.endsWith('.spotify.com')) return 'spotify';
+    if (host === 'linkedin.com' || host.endsWith('.linkedin.com')) return 'linkedin';
+  } catch {}
+  return null;
+}
 
 export const CATEGORY_ICONS = [
   { id: 'media', label: 'Média', icon: Tv },

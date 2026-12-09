@@ -29,6 +29,7 @@ import {
   detailDate,
   incidentDuration,
   isVerifiedOnline,
+  resolveShortcutBrand,
   serviceHref,
   SHORTCUT_ICONS,
 } from '../data/presets.jsx';
@@ -52,6 +53,7 @@ export default function RightPanel({
   shortcuts,
   onAddShortcut,
   onRemoveShortcut,
+  onResetShortcuts,
   onRefresh,
   isRefreshing,
 }) {
@@ -197,6 +199,15 @@ export default function RightPanel({
             <span>Raccourcis Web</span>
           </p>
           <div className="flex items-center gap-1">
+            {editingShortcuts && onResetShortcuts && (
+              <button
+                type="button"
+                onClick={() => { onResetShortcuts(); setEditingShortcuts(false); }}
+                className="rounded-lg px-2 py-0.5 text-[10px] font-medium text-stone-400 transition-colors hover:bg-white/10 hover:text-stone-200"
+              >
+                Défaut
+              </button>
+            )}
             <button
               type="button"
               onClick={() => { setEditingShortcuts(v => !v); setAddingShortcut(false); }}
@@ -243,7 +254,8 @@ export default function RightPanel({
 
         <div className="grid grid-cols-4 gap-1.5">
           {shortcuts.map(sc => {
-            const presetIcon = sc.brand ? SHORTCUT_ICONS[sc.brand] : null;
+            const brand = resolveShortcutBrand(sc);
+            const presetIcon = brand ? SHORTCUT_ICONS[brand] : null;
             return (
               <div key={sc.id} className="relative">
                 <a
