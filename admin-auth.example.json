@@ -1,0 +1,5 @@
+{
+  "origin": "https://home.example.com",
+  "salt": "REMPLACER_PAR_UN_SEL_ALEATOIRE_HEX",
+  "hash": "REMPLACER_PAR_LE_HASH_SCRYPT_64_OCTETS_HEX"
+}

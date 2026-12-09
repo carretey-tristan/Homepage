@@ -1,0 +1,41 @@
+services:
+  custom-homepage:
+    build: .
+    container_name: custom-homepage
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    environment:
+      JELLYFIN_URL: ${JELLYFIN_URL:-}
+      JELLYFIN_API_KEY: ${JELLYFIN_API_KEY:-}
+      RADARR_URL: ${RADARR_URL:-}
+      RADARR_API_KEY: ${RADARR_API_KEY:-}
+      SONARR_URL: ${SONARR_URL:-}
+      SONARR_API_KEY: ${SONARR_API_KEY:-}
+      JELLYSEERR_URL: ${JELLYSEERR_URL:-}
+      JELLYSEERR_API_KEY: ${JELLYSEERR_API_KEY:-}
+      TDARR_URL: ${TDARR_URL:-}
+      TDARR_API_KEY: ${TDARR_API_KEY:-}
+      TDARR_BASIC_USERNAME: ${TDARR_BASIC_USERNAME:-}
+      TDARR_BASIC_PASSWORD: ${TDARR_BASIC_PASSWORD:-}
+      QBITTORRENT_URL: ${QBITTORRENT_URL:-}
+      QBITTORRENT_USERNAME: ${QBITTORRENT_USERNAME:-}
+      QBITTORRENT_PASSWORD: ${QBITTORRENT_PASSWORD:-}
+      PORTFOLIO_URL: ${PORTFOLIO_URL:-}
+      PORTFOLIO_AUTHORIZATION: ${PORTFOLIO_AUTHORIZATION:-}
+    ports:
+      - "3080:80"
+    volumes:
+      - ./dist:/app/dist:ro
+      - ./admin-auth.json:/app/admin-auth.json:ro
+      - ./admin-state:/app/admin-state
+      - ./server.mjs:/app/server.mjs:ro
+      - ./live-api.mjs:/app/live-api.mjs:ro
+      - ./docker-health.mjs:/app/docker-health.mjs:ro
+      - ./host-status:/app/host-status:ro
+      - ./telemetry_history.json:/app/telemetry_history.json
+      - /mnt/media:/mnt/media:ro

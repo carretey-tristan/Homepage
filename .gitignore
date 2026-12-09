@@ -1,0 +1,23 @@
+# Dependances & build
+node_modules/
+dist/
+
+# Secrets & authentification (NE JAMAIS COMMITTER)
+.env
+.env.*
+!.env.example
+admin-auth.json
+
+# Etat runtime & telemetrie VPS
+admin-state/
+host-status/
+telemetry_history.json
+
+# Archives, logs & fichiers temporaires
+*.tar.gz
+*.zip
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
